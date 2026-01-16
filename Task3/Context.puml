@@ -1,0 +1,37 @@
+@startuml Context
+
+title PropDevelopment Context Diagram
+
+!include ./C4/C4_Context.puml
+
+Person(User, "Клиент", "Клиент")
+Person(Owner, "Собственник", "Клиент")
+Person(AnalystBI, "Аналитик BI", "Сотрудник")
+Person(Accountant, "Бухгалтер", "Сотрудник")
+Person(BusinessAnalyst, "Бизнес-аналитик", "Сотрудник")
+Person(Manager, "Менеджер", "Сотрудник")
+
+System_Ext(StateRegistrationAuthorities, "Государственные регистрационные органы")
+System_Ext(PaymentSystem, "Платежная система")
+System_Ext(ProviderResources, "Поставщик ресурсов ЖКХ")
+System_Ext(ProviderSmartHome, "Поставщик 'Умного Дома'")
+
+System(PropDevelopment, "PropDevelopment") {
+  System(Mart, "Сервисы для продаж")
+  System(Tenant, "Сервисы для собственников")
+  System(Greenplum, "Хранилище данных")
+  System(AccountantSystem, "Система бухгалтерского учета")
+}
+
+Rel(User, Mart, "Покупка/просмотр ОН")
+Rel(Owner, Tenant, "Оплата услуг ЖКХ, Использование 'Интеллектуальный домофон' и 'Интеллектуальный шлагбаум'")
+Rel(AnalystBI, Greenplum, "Анализирует данные и готовит отчётность")
+Rel(Accountant, AccountantSystem, "Ведёт бухгалтерский учёт")
+Rel(BusinessAnalyst, PropDevelopment, "Оптимизирует процессы и развивает прикладные бизнес-системы. Администрирует системы")
+Rel(Manager, PropDevelopment, "Работает с клиентами и объектами недвижимости, администрирует онлайн-сделки")
+
+Rel(Mart, StateRegistrationAuthorities, "СМЭВ")
+Rel(Tenant, PaymentSystem, "Провайдер онлайн-платежей")
+Rel(Tenant, ProviderResources, "Оплата услуг")
+Rel(Tenant, ProviderSmartHome, "Предоставление сервисов 'Интеллектуальный домофон' и 'Интеллектуальный шлагбаум'")
+@enduml 
