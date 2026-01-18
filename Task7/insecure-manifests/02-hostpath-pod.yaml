@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hostpath-pod
+  namespace: audit-zone
+spec:
+  containers:
+  - name: nginx
+    image: nginx:1.21
+    volumeMounts:
+    - name: host-data
+      mountPath: /host
+  volumes:
+  - name: host-data
+    hostPath:
+      path: /var/lib
+      type: Directory
