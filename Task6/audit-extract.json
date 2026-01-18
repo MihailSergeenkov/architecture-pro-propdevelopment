@@ -1,0 +1,565 @@
+{
+  "secrets_accessed_by_monitoring_sa": [
+    {
+      "kind": "Event",
+      "apiVersion": "audit.k8s.io/v1",
+      "level": "RequestResponse",
+      "auditID": "9db64a7b-f603-4dbc-bcc5-2ec333761123",
+      "stage": "ResponseComplete",
+      "requestURI": "/api/v1/namespaces/kube-system/secrets?limit=500",
+      "verb": "list",
+      "user": {
+        "username": "minikube-user",
+        "groups": [
+          "system:masters",
+          "system:authenticated"
+        ],
+        "extra": {
+          "authentication.kubernetes.io/credential-id": [
+            "X509SHA256=b225d44a73e918b21663c71c11394cac212a74cf072451f3e5819d6701b67401"
+          ]
+        }
+      },
+      "impersonatedUser": {
+        "username": "system:serviceaccount:secure-ops:monitoring",
+        "groups": [
+          "system:serviceaccounts",
+          "system:serviceaccounts:secure-ops",
+          "system:authenticated"
+        ]
+      },
+      "sourceIPs": [
+        "192.168.49.1"
+      ],
+      "userAgent": "kubectl/v1.34.2 (darwin/arm64) kubernetes/8cc511e",
+      "objectRef": {
+        "resource": "secrets",
+        "namespace": "kube-system",
+        "apiVersion": "v1"
+      },
+      "responseStatus": {
+        "metadata": {},
+        "status": "Failure",
+        "message": "secrets is forbidden: User \"system:serviceaccount:secure-ops:monitoring\" cannot list resource \"secrets\" in API group \"\" in the namespace \"kube-system\"",
+        "reason": "Forbidden",
+        "details": {
+          "kind": "secrets"
+        },
+        "code": 403
+      },
+      "responseObject": {
+        "kind": "Status",
+        "apiVersion": "v1",
+        "metadata": {},
+        "status": "Failure",
+        "message": "secrets is forbidden: User \"system:serviceaccount:secure-ops:monitoring\" cannot list resource \"secrets\" in API group \"\" in the namespace \"kube-system\"",
+        "reason": "Forbidden",
+        "details": {
+          "kind": "secrets"
+        },
+        "code": 403
+      },
+      "requestReceivedTimestamp": "2026-01-18T10:11:23.117452Z",
+      "stageTimestamp": "2026-01-18T10:11:23.118432Z",
+      "annotations": {
+        "authorization.k8s.io/decision": "forbid",
+        "authorization.k8s.io/reason": ""
+      }
+    }
+  ],
+  "pods_with_audit_id": [
+    {
+      "kind": "Event",
+      "apiVersion": "audit.k8s.io/v1",
+      "level": "RequestResponse",
+      "auditID": "6d81b011-6362-41e3-9f8c-eaef95f63a11",
+      "stage": "RequestReceived",
+      "requestURI": "/api/v1/namespaces/secure-ops/pods?fieldManager=kubectl-client-side-apply&fieldValidation=Strict",
+      "verb": "create",
+      "user": {
+        "username": "minikube-user",
+        "groups": [
+          "system:masters",
+          "system:authenticated"
+        ],
+        "extra": {
+          "authentication.kubernetes.io/credential-id": [
+            "X509SHA256=b225d44a73e918b21663c71c11394cac212a74cf072451f3e5819d6701b67401"
+          ]
+        }
+      },
+      "sourceIPs": [
+        "192.168.49.1"
+      ],
+      "userAgent": "kubectl/v1.34.2 (darwin/arm64) kubernetes/8cc511e",
+      "objectRef": {
+        "resource": "pods",
+        "namespace": "secure-ops",
+        "apiVersion": "v1"
+      },
+      "requestReceivedTimestamp": "2026-01-18T10:11:23.194208Z",
+      "stageTimestamp": "2026-01-18T10:11:23.194208Z"
+    },
+    {
+      "kind": "Event",
+      "apiVersion": "audit.k8s.io/v1",
+      "level": "RequestResponse",
+      "auditID": "6d81b011-6362-41e3-9f8c-eaef95f63a11",
+      "stage": "ResponseComplete",
+      "requestURI": "/api/v1/namespaces/secure-ops/pods?fieldManager=kubectl-client-side-apply&fieldValidation=Strict",
+      "verb": "create",
+      "user": {
+        "username": "minikube-user",
+        "groups": [
+          "system:masters",
+          "system:authenticated"
+        ],
+        "extra": {
+          "authentication.kubernetes.io/credential-id": [
+            "X509SHA256=b225d44a73e918b21663c71c11394cac212a74cf072451f3e5819d6701b67401"
+          ]
+        }
+      },
+      "sourceIPs": [
+        "192.168.49.1"
+      ],
+      "userAgent": "kubectl/v1.34.2 (darwin/arm64) kubernetes/8cc511e",
+      "objectRef": {
+        "resource": "pods",
+        "namespace": "secure-ops",
+        "name": "privileged-pod",
+        "apiVersion": "v1"
+      },
+      "responseStatus": {
+        "metadata": {},
+        "code": 201
+      },
+      "requestObject": {
+        "kind": "Pod",
+        "apiVersion": "v1",
+        "metadata": {
+          "name": "privileged-pod",
+          "namespace": "secure-ops",
+          "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"annotations\":{},\"name\":\"privileged-pod\",\"namespace\":\"secure-ops\"},\"spec\":{\"containers\":[{\"command\":[\"sleep\",\"3600\"],\"image\":\"alpine\",\"name\":\"pwn\",\"securityContext\":{\"privileged\":true}}],\"restartPolicy\":\"Never\"}}\n"
+          }
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "pwn",
+              "image": "alpine",
+              "command": [
+                "sleep",
+                "3600"
+              ],
+              "resources": {},
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "imagePullPolicy": "Always",
+              "securityContext": {
+                "privileged": true
+              }
+            }
+          ],
+          "restartPolicy": "Never",
+          "terminationGracePeriodSeconds": 30,
+          "dnsPolicy": "ClusterFirst",
+          "securityContext": {},
+          "schedulerName": "default-scheduler",
+          "enableServiceLinks": true
+        },
+        "status": {}
+      },
+      "responseObject": {
+        "kind": "Pod",
+        "apiVersion": "v1",
+        "metadata": {
+          "name": "privileged-pod",
+          "namespace": "secure-ops",
+          "uid": "aa547ea0-6dc9-4449-bf9b-6b7667e57e4f",
+          "resourceVersion": "677",
+          "generation": 1,
+          "creationTimestamp": "2026-01-18T10:11:23Z",
+          "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"annotations\":{},\"name\":\"privileged-pod\",\"namespace\":\"secure-ops\"},\"spec\":{\"containers\":[{\"command\":[\"sleep\",\"3600\"],\"image\":\"alpine\",\"name\":\"pwn\",\"securityContext\":{\"privileged\":true}}],\"restartPolicy\":\"Never\"}}\n"
+          },
+          "managedFields": [
+            {
+              "manager": "kubectl-client-side-apply",
+              "operation": "Update",
+              "apiVersion": "v1",
+              "time": "2026-01-18T10:11:23Z",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:annotations": {
+                    ".": {},
+                    "f:kubectl.kubernetes.io/last-applied-configuration": {}
+                  }
+                },
+                "f:spec": {
+                  "f:containers": {
+                    "k:{\"name\":\"pwn\"}": {
+                      ".": {},
+                      "f:command": {},
+                      "f:image": {},
+                      "f:imagePullPolicy": {},
+                      "f:name": {},
+                      "f:resources": {},
+                      "f:securityContext": {
+                        ".": {},
+                        "f:privileged": {}
+                      },
+                      "f:terminationMessagePath": {},
+                      "f:terminationMessagePolicy": {}
+                    }
+                  },
+                  "f:dnsPolicy": {},
+                  "f:enableServiceLinks": {},
+                  "f:restartPolicy": {},
+                  "f:schedulerName": {},
+                  "f:securityContext": {},
+                  "f:terminationGracePeriodSeconds": {}
+                }
+              }
+            }
+          ]
+        },
+        "spec": {
+          "volumes": [
+            {
+              "name": "kube-api-access-p7zp5",
+              "projected": {
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "name": "kube-root-ca.crt",
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "path": "namespace",
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "defaultMode": 420
+              }
+            }
+          ],
+          "containers": [
+            {
+              "name": "pwn",
+              "image": "alpine",
+              "command": [
+                "sleep",
+                "3600"
+              ],
+              "resources": {},
+              "volumeMounts": [
+                {
+                  "name": "kube-api-access-p7zp5",
+                  "readOnly": true,
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount"
+                }
+              ],
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "imagePullPolicy": "Always",
+              "securityContext": {
+                "privileged": true
+              }
+            }
+          ],
+          "restartPolicy": "Never",
+          "terminationGracePeriodSeconds": 30,
+          "dnsPolicy": "ClusterFirst",
+          "serviceAccountName": "default",
+          "serviceAccount": "default",
+          "securityContext": {},
+          "schedulerName": "default-scheduler",
+          "tolerations": [
+            {
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "effect": "NoExecute",
+              "tolerationSeconds": 300
+            },
+            {
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "effect": "NoExecute",
+              "tolerationSeconds": 300
+            }
+          ],
+          "priority": 0,
+          "enableServiceLinks": true,
+          "preemptionPolicy": "PreemptLowerPriority"
+        },
+        "status": {
+          "phase": "Pending",
+          "qosClass": "BestEffort"
+        }
+      },
+      "requestReceivedTimestamp": "2026-01-18T10:11:23.194208Z",
+      "stageTimestamp": "2026-01-18T10:11:23.196296Z",
+      "annotations": {
+        "authorization.k8s.io/decision": "allow",
+        "authorization.k8s.io/reason": "",
+        "pod-security.kubernetes.io/enforce-policy": "privileged:latest"
+      }
+    }
+  ],
+  "exec_operations": [
+    {
+      "kind": "Event",
+      "apiVersion": "audit.k8s.io/v1",
+      "level": "Metadata",
+      "auditID": "ade568b7-3eae-4a0e-882f-c266c3e12c9c",
+      "stage": "RequestReceived",
+      "requestURI": "/api/v1/namespaces/kube-system/pods/coredns-66bc5c9577-vhtdl/exec?command=cat&command=%2Fetc%2Fresolv.conf&container=coredns&stderr=true&stdout=true",
+      "verb": "get",
+      "user": {
+        "username": "minikube-user",
+        "groups": [
+          "system:masters",
+          "system:authenticated"
+        ],
+        "extra": {
+          "authentication.kubernetes.io/credential-id": [
+            "X509SHA256=b225d44a73e918b21663c71c11394cac212a74cf072451f3e5819d6701b67401"
+          ]
+        }
+      },
+      "sourceIPs": [
+        "192.168.49.1"
+      ],
+      "userAgent": "kubectl/v1.34.2 (darwin/arm64) kubernetes/8cc511e",
+      "objectRef": {
+        "resource": "pods",
+        "namespace": "kube-system",
+        "name": "coredns-66bc5c9577-vhtdl",
+        "apiVersion": "v1",
+        "subresource": "exec"
+      },
+      "requestReceivedTimestamp": "2026-01-18T10:11:23.276164Z",
+      "stageTimestamp": "2026-01-18T10:11:23.276164Z"
+    },
+    {
+      "kind": "Event",
+      "apiVersion": "audit.k8s.io/v1",
+      "level": "Metadata",
+      "auditID": "ade568b7-3eae-4a0e-882f-c266c3e12c9c",
+      "stage": "ResponseStarted",
+      "requestURI": "/api/v1/namespaces/kube-system/pods/coredns-66bc5c9577-vhtdl/exec?command=cat&command=%2Fetc%2Fresolv.conf&container=coredns&stderr=true&stdout=true",
+      "verb": "get",
+      "user": {
+        "username": "minikube-user",
+        "groups": [
+          "system:masters",
+          "system:authenticated"
+        ],
+        "extra": {
+          "authentication.kubernetes.io/credential-id": [
+            "X509SHA256=b225d44a73e918b21663c71c11394cac212a74cf072451f3e5819d6701b67401"
+          ]
+        }
+      },
+      "sourceIPs": [
+        "192.168.49.1"
+      ],
+      "userAgent": "kubectl/v1.34.2 (darwin/arm64) kubernetes/8cc511e",
+      "objectRef": {
+        "resource": "pods",
+        "namespace": "kube-system",
+        "name": "coredns-66bc5c9577-vhtdl",
+        "apiVersion": "v1",
+        "subresource": "exec"
+      },
+      "responseStatus": {
+        "metadata": {},
+        "code": 101
+      },
+      "requestReceivedTimestamp": "2026-01-18T10:11:23.276164Z",
+      "stageTimestamp": "2026-01-18T10:11:23.277620Z",
+      "annotations": {
+        "authorization.k8s.io/decision": "allow",
+        "authorization.k8s.io/reason": ""
+      }
+    },
+    {
+      "kind": "Event",
+      "apiVersion": "audit.k8s.io/v1",
+      "level": "Metadata",
+      "auditID": "ade568b7-3eae-4a0e-882f-c266c3e12c9c",
+      "stage": "ResponseComplete",
+      "requestURI": "/api/v1/namespaces/kube-system/pods/coredns-66bc5c9577-vhtdl/exec?command=cat&command=%2Fetc%2Fresolv.conf&container=coredns&stderr=true&stdout=true",
+      "verb": "get",
+      "user": {
+        "username": "minikube-user",
+        "groups": [
+          "system:masters",
+          "system:authenticated"
+        ],
+        "extra": {
+          "authentication.kubernetes.io/credential-id": [
+            "X509SHA256=b225d44a73e918b21663c71c11394cac212a74cf072451f3e5819d6701b67401"
+          ]
+        }
+      },
+      "sourceIPs": [
+        "192.168.49.1"
+      ],
+      "userAgent": "kubectl/v1.34.2 (darwin/arm64) kubernetes/8cc511e",
+      "objectRef": {
+        "resource": "pods",
+        "namespace": "kube-system",
+        "name": "coredns-66bc5c9577-vhtdl",
+        "apiVersion": "v1",
+        "subresource": "exec"
+      },
+      "responseStatus": {
+        "metadata": {},
+        "code": 101
+      },
+      "requestReceivedTimestamp": "2026-01-18T10:11:23.276164Z",
+      "stageTimestamp": "2026-01-18T10:11:23.316602Z",
+      "annotations": {
+        "authorization.k8s.io/decision": "allow",
+        "authorization.k8s.io/reason": ""
+      }
+    }
+  ],
+  "cluster_admin_rolebindings": [
+    {
+      "kind": "Event",
+      "apiVersion": "audit.k8s.io/v1",
+      "level": "RequestResponse",
+      "auditID": "d1efdf57-db2d-4d66-9158-e1a1619c1acb",
+      "stage": "ResponseComplete",
+      "requestURI": "/apis/rbac.authorization.k8s.io/v1/namespaces/secure-ops/rolebindings?fieldManager=kubectl-client-side-apply&fieldValidation=Strict",
+      "verb": "create",
+      "user": {
+        "username": "minikube-user",
+        "groups": [
+          "system:masters",
+          "system:authenticated"
+        ],
+        "extra": {
+          "authentication.kubernetes.io/credential-id": [
+            "X509SHA256=b225d44a73e918b21663c71c11394cac212a74cf072451f3e5819d6701b67401"
+          ]
+        }
+      },
+      "sourceIPs": [
+        "192.168.49.1"
+      ],
+      "userAgent": "kubectl/v1.34.2 (darwin/arm64) kubernetes/8cc511e",
+      "objectRef": {
+        "resource": "rolebindings",
+        "namespace": "secure-ops",
+        "name": "escalate-binding",
+        "apiGroup": "rbac.authorization.k8s.io",
+        "apiVersion": "v1"
+      },
+      "responseStatus": {
+        "metadata": {},
+        "code": 201
+      },
+      "requestObject": {
+        "kind": "RoleBinding",
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "metadata": {
+          "name": "escalate-binding",
+          "namespace": "secure-ops",
+          "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"rbac.authorization.k8s.io/v1\",\"kind\":\"RoleBinding\",\"metadata\":{\"annotations\":{},\"name\":\"escalate-binding\",\"namespace\":\"secure-ops\"},\"roleRef\":{\"apiGroup\":\"rbac.authorization.k8s.io\",\"kind\":\"ClusterRole\",\"name\":\"cluster-admin\"},\"subjects\":[{\"kind\":\"ServiceAccount\",\"name\":\"monitoring\",\"namespace\":\"secure-ops\"}]}\n"
+          }
+        },
+        "subjects": [
+          {
+            "kind": "ServiceAccount",
+            "name": "monitoring",
+            "namespace": "secure-ops"
+          }
+        ],
+        "roleRef": {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "kind": "ClusterRole",
+          "name": "cluster-admin"
+        }
+      },
+      "responseObject": {
+        "kind": "RoleBinding",
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "metadata": {
+          "name": "escalate-binding",
+          "namespace": "secure-ops",
+          "uid": "c4c6cd43-a3ae-4db1-836c-ebec12580169",
+          "resourceVersion": "683",
+          "creationTimestamp": "2026-01-18T10:11:23Z",
+          "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"rbac.authorization.k8s.io/v1\",\"kind\":\"RoleBinding\",\"metadata\":{\"annotations\":{},\"name\":\"escalate-binding\",\"namespace\":\"secure-ops\"},\"roleRef\":{\"apiGroup\":\"rbac.authorization.k8s.io\",\"kind\":\"ClusterRole\",\"name\":\"cluster-admin\"},\"subjects\":[{\"kind\":\"ServiceAccount\",\"name\":\"monitoring\",\"namespace\":\"secure-ops\"}]}\n"
+          },
+          "managedFields": [
+            {
+              "manager": "kubectl-client-side-apply",
+              "operation": "Update",
+              "apiVersion": "rbac.authorization.k8s.io/v1",
+              "time": "2026-01-18T10:11:23Z",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:annotations": {
+                    ".": {},
+                    "f:kubectl.kubernetes.io/last-applied-configuration": {}
+                  }
+                },
+                "f:roleRef": {},
+                "f:subjects": {}
+              }
+            }
+          ]
+        },
+        "subjects": [
+          {
+            "kind": "ServiceAccount",
+            "name": "monitoring",
+            "namespace": "secure-ops"
+          }
+        ],
+        "roleRef": {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "kind": "ClusterRole",
+          "name": "cluster-admin"
+        }
+      },
+      "requestReceivedTimestamp": "2026-01-18T10:11:23.388164Z",
+      "stageTimestamp": "2026-01-18T10:11:23.389066Z",
+      "annotations": {
+        "authorization.k8s.io/decision": "allow",
+        "authorization.k8s.io/reason": ""
+      }
+    }
+  ]
+}
